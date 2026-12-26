@@ -2,8 +2,17 @@
 <html lang="zh-HK" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>港超聯賽程中心 | HKPL Match Center</title>
+  <!-- PWA & Fullscreen Home Screen Meta (iOS / Android) -->
+  <meta name="theme-color" content="#060B16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="港超賽程中心" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E11D48'/%3E%3Cstop offset='100%25' stop-color='%230EA5E9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23060B16'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23FFFFFF' stroke-width='2.8'/%3E%3Cpolygon points='32,21 41,28 37.5,39 26.5,39 23,28' fill='%230EA5E9' fill-opacity='0.35' stroke='%23FFFFFF' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" id="apple-touch-icon-link" href="" />
+  <link rel="manifest" id="pwa-manifest-link" href="" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -136,6 +145,14 @@
           <span>立即更新</span>
         </button>
 
+        <!-- Install PWA / Add to Home Screen Button -->
+        <button id="btn-pwa-install" type="button" onclick="handlePwaInstallClick()" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500 hover:text-stadium-950 transition-all active:scale-95" title="加至主畫面全螢幕開啟">
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <span class="hidden sm:inline">加至主畫面</span>
+        </button>
+
         <!-- Settings Button -->
         <button type="button" onclick="openSettingsModal()" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-hkpl-blue to-sky-500 px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-hkpl-blue/20 hover:brightness-110 transition-all active:scale-95">
           <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -173,6 +190,9 @@
         <button id="tab-hk1d" type="button" onclick="switchMainTab('hk1d')" class="tab-btn rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold transition-all">
           香港甲組
         </button>
+        <button id="tab-hkteam" type="button" onclick="switchMainTab('hkteam')" class="tab-btn rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold transition-all">
+          香港代表隊
+        </button>
         <button id="tab-overseas" type="button" onclick="switchMainTab('overseas')" class="tab-btn rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold transition-all">
           外流港將
         </button>
@@ -191,6 +211,42 @@
 
     <!-- ==================== PANEL: HKPL FIXTURES & RESULTS ==================== -->
     <section id="panel-matches" class="space-y-4">
+      <!-- Competition Quick-Filter Pills & Knockout Bracket Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-slate-800/90 bg-stadium-900/70 px-4 py-3">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="comp-pill-all" type="button" onclick="setCompetitionFilter('all')" class="rounded-xl px-3 py-1.5 text-xs font-bold transition-all">全部賽事</button>
+          <button id="comp-pill-港超聯" type="button" onclick="setCompetitionFilter('港超聯')" class="rounded-xl px-3 py-1.5 text-xs font-bold transition-all">港超聯</button>
+          <button id="comp-pill-高級組銀牌" type="button" onclick="setCompetitionFilter('高級組銀牌')" class="rounded-xl px-3 py-1.5 text-xs font-bold transition-all">高級組銀牌</button>
+          <button id="comp-pill-足總盃" type="button" onclick="setCompetitionFilter('足總盃')" class="rounded-xl px-3 py-1.5 text-xs font-bold transition-all">足總盃</button>
+          <button id="comp-pill-菁英盃" type="button" onclick="setCompetitionFilter('菁英盃')" class="rounded-xl px-3 py-1.5 text-xs font-bold transition-all">菁英盃</button>
+        </div>
+
+        <button id="btn-toggle-bracket" type="button" onclick="toggleCupBracket()" class="inline-flex items-center gap-1.5 rounded-xl border border-hkpl-gold/40 bg-hkpl-gold/15 px-3.5 py-1.5 text-xs font-extrabold text-amber-300 hover:bg-hkpl-gold hover:text-stadium-950 transition-all active:scale-95">
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-7-9a4 4 0 01-4-4V5h4m14 7a4 4 0 004-4V5h-4M7 5h10v5a5 5 0 01-10 0V5z" />
+          </svg>
+          <span id="btn-toggle-bracket-text">盃賽淘汰賽對陣圖</span>
+        </button>
+      </div>
+
+      <!-- Visual Knockout Bracket Container (Senior Shield / FA Cup / Sapling Cup) -->
+      <div id="cup-bracket-container" class="hidden overflow-hidden rounded-3xl border border-hkpl-gold/30 glass-card p-5 shadow-2xl space-y-4">
+        <div class="flex flex-col gap-3 border-b border-slate-800 pb-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-hkpl-gold/15 border border-hkpl-gold/35 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-300">
+              2026/27 本地盃賽晉級路線
+            </span>
+            <h3 class="mt-1 text-base sm:text-lg font-black text-white">淘汰賽對陣圖（四強 → 決賽）</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 rounded-xl bg-stadium-950/90 border border-slate-800 p-1">
+            <button id="bracket-tab-高級組銀牌" type="button" onclick="setBracketCup('高級組銀牌')" class="rounded-lg px-3 py-1.5 text-xs font-bold transition-all">高級組銀牌</button>
+            <button id="bracket-tab-足總盃" type="button" onclick="setBracketCup('足總盃')" class="rounded-lg px-3 py-1.5 text-xs font-bold transition-all">足總盃</button>
+            <button id="bracket-tab-菁英盃" type="button" onclick="setBracketCup('菁英盃')" class="rounded-lg px-3 py-1.5 text-xs font-bold transition-all">菁英盃</button>
+          </div>
+        </div>
+        <div id="cup-bracket-body"></div>
+      </div>
+
       <!-- Filter & Batch Calendar Bar -->
       <div class="flex flex-col gap-3 rounded-2xl border border-slate-800/90 bg-stadium-900/70 p-4 md:flex-row md:items-center md:justify-between">
         <div class="flex flex-wrap items-center gap-2.5 flex-1">
@@ -305,151 +361,60 @@
       </div>
     </section>
 
-    <!-- ==================== PANEL: HONG KONG FIRST DIVISION (香港甲組 - STRICTLY SEPARATE) ==================== -->
-    <section id="panel-hk1d" class="hidden space-y-5">
-      <!-- Dedicated HK First Division Header Banner -->
-      <div class="relative overflow-hidden rounded-3xl border border-amber-500/30 glass-card p-5 sm:p-6 shadow-xl">
-        <div class="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-amber-500/15 blur-3xl"></div>
+    <!-- ==================== PANEL: HONG KONG REPRESENTATIVE TEAM (香港代表隊) ==================== -->
+    <section id="panel-hkteam" class="hidden space-y-5">
+      <!-- Dedicated HK Team Red Night Banner -->
+      <div class="relative overflow-hidden rounded-3xl border border-hkpl-red/40 glass-card p-5 sm:p-6 shadow-2xl">
+        <div class="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-hkpl-red/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -left-14 -bottom-14 h-48 w-48 rounded-full bg-amber-500/10 blur-3xl"></div>
         <div class="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 px-3 py-1 text-[11px] font-extrabold text-amber-300">
-                HKFA First Division · 獨立分頁
-              </span>
-              <span class="rounded-full bg-stadium-800/90 border border-slate-700 px-2.5 py-0.5 text-[11px] font-bold text-slate-300">
-                2026/27 賽季 · 14 支球隊
-              </span>
+          <div class="flex items-start gap-4">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-hkpl-red to-rose-700 border border-rose-300/40 shadow-lg shadow-hkpl-red/30 text-2xl">
+              🇭🇰
             </div>
-            <h2 class="mt-2 text-lg sm:text-2xl font-black text-white">香港甲組足球聯賽專區</h2>
-            <p class="mt-1 text-xs sm:text-sm text-slate-400">
-              本頁只顯示香港甲組聯賽之獨立賽程、賽果、排名積分榜及神射手榜，與香港超級聯賽（港超）完全分開，絕不混合顯示。
-            </p>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-hkpl-red/20 border border-hkpl-red/40 px-3 py-0.5 text-[11px] font-extrabold text-rose-200">
+                  HONG KONG, CHINA · 港隊專區
+                </span>
+                <span class="rounded-full bg-stadium-800/90 border border-slate-700 px-2.5 py-0.5 text-[11px] font-bold text-slate-300">
+                  We Are Hong Kong
+                </span>
+              </div>
+              <h2 class="mt-1.5 text-lg sm:text-2xl font-black text-white">香港代表隊（港隊）國際賽程與賽果</h2>
+              <p class="mt-1 text-xs sm:text-sm text-slate-300">
+                整合亞洲盃外圍賽、東亞盃、國際友誼賽及省港盃，支援香港與海外國家雙時區並排顯示、直播頻道資訊、入場人數及 Google 日曆一鍵匯入。
+              </p>
+            </div>
           </div>
 
-          <!-- Sub-view Switcher (4 Dedicated Views) -->
-          <div class="flex flex-wrap items-center gap-1.5 rounded-2xl border border-slate-800 bg-stadium-950/90 p-1.5 shrink-0">
-            <button id="hk1d-sub-upcoming" type="button" onclick="setHk1dSubView('upcoming')" class="rounded-xl px-3.5 py-2 text-xs font-bold transition-all">
-              甲組即將開賽
-            </button>
-            <button id="hk1d-sub-finished" type="button" onclick="setHk1dSubView('finished')" class="rounded-xl px-3.5 py-2 text-xs font-bold transition-all">
-              甲組近期賽果
-            </button>
-            <button id="hk1d-sub-standings" type="button" onclick="setHk1dSubView('standings')" class="rounded-xl px-3.5 py-2 text-xs font-bold transition-all">
-              甲組排名 / 積分榜
-            </button>
-            <button id="hk1d-sub-scorers" type="button" onclick="setHk1dSubView('scorers')" class="rounded-xl px-3.5 py-2 text-xs font-bold transition-all">
-              甲組神射手榜
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- HK1D Filter & ICS Bar (Visible on upcoming / finished views) -->
-      <div id="hk1d-filter-bar" class="flex flex-col gap-3 rounded-2xl border border-slate-800/90 bg-stadium-900/70 p-4 md:flex-row md:items-center md:justify-between">
-        <div class="flex flex-wrap items-center gap-2.5 flex-1">
-          <select id="hk1d-filter-team" onchange="handleHk1dFilterChange()" class="rounded-xl border border-slate-700 bg-stadium-950 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white focus:border-amber-400 focus:outline-none">
-            <option value="all">全部 14 支甲組球隊</option>
-          </select>
-
-          <div class="relative flex-1 min-w-[180px] max-w-xs">
-            <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          <button type="button" onclick="exportHkTeamICS()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-hkpl-gold/40 bg-hkpl-gold/15 px-4 py-2.5 text-xs font-extrabold text-amber-300 hover:bg-hkpl-gold hover:text-stadium-950 transition-all active:scale-95 shrink-0">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
-            <input id="hk1d-filter-search" type="text" oninput="handleHk1dFilterChange()" placeholder="搜尋甲組球隊或輪次..." class="w-full rounded-xl border border-slate-700 bg-stadium-950 pl-9 pr-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
-          </div>
-
-          <button id="btn-clear-hk1d-filter" type="button" onclick="clearHk1dFilters()" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-300 hover:bg-rose-500/20 transition-all">
-            清除篩選
+            <span>匯出港隊賽程 (.ics)</span>
           </button>
         </div>
-
-        <button type="button" onclick="exportHk1dICS()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-hkpl-gold/40 bg-hkpl-gold/15 px-4 py-2 text-xs font-bold text-amber-300 hover:bg-hkpl-gold hover:text-stadium-950 transition-all active:scale-95">
-          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span>匯出甲組賽程 (.ics)</span>
-        </button>
       </div>
 
-      <!-- HK1D Matches Grid -->
-      <div id="hk1d-matches-grid" class="grid grid-cols-1 gap-4 lg:grid-cols-2"></div>
-
-      <!-- HK1D Standings Table -->
-      <div id="hk1d-standings-card" class="hidden overflow-hidden rounded-3xl border border-slate-800/90 glass-card shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-5 py-4">
-          <div>
-            <h3 class="text-base sm:text-lg font-black text-white">2026/27 香港甲組聯賽排名 / 積分榜</h3>
-            <p class="text-xs text-slate-400">點擊任意甲組球會列即可快速篩選該隊的甲組賽程</p>
-          </div>
-          <div class="flex items-center gap-3 text-[11px] font-semibold">
-            <span class="inline-flex items-center gap-1.5 text-emerald-300">
-              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span> 升班港超資格
-            </span>
-            <span class="inline-flex items-center gap-1.5 text-rose-300">
-              <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span> 降班乙組區域
-            </span>
-          </div>
+      <!-- HK Team Filter Bar -->
+      <div class="flex flex-col gap-3 rounded-2xl border border-slate-800/90 bg-stadium-900/70 p-4 md:flex-row md:items-center md:justify-between">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="hkt-comp-all" type="button" onclick="setHkTeamComp('all')" class="rounded-xl px-3 py-1.5 text-xs font-bold transition-all">全部賽事</button>
+          <button id="hkt-comp-亞洲盃外圍賽" type="button" onclick="setHkTeamComp('亞洲盃外圍賽')" class="rounded-xl px-3 py-1.5 text-xs font-bold transition-all">亞洲盃外圍賽</button>
+          <button id="hkt-comp-東亞盃" type="button" onclick="setHkTeamComp('東亞盃')" class="rounded-xl px-3 py-1.5 text-xs font-bold transition-all">東亞盃</button>
+          <button id="hkt-comp-省港盃" type="button" onclick="setHkTeamComp('省港盃')" class="rounded-xl px-3 py-1.5 text-xs font-bold transition-all">省港盃</button>
+          <button id="hkt-comp-國際友誼賽" type="button" onclick="setHkTeamComp('國際友誼賽')" class="rounded-xl px-3 py-1.5 text-xs font-bold transition-all">國際友誼賽</button>
         </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full min-w-[640px] text-left text-xs sm:text-sm">
-            <thead>
-              <tr class="border-b border-slate-800/80 bg-stadium-950/60 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                <th class="px-4 py-3 text-center w-12">排名</th>
-                <th class="px-4 py-3">甲組球會</th>
-                <th class="px-3 py-3 text-center">賽</th>
-                <th class="px-3 py-3 text-center">勝</th>
-                <th class="px-3 py-3 text-center">和</th>
-                <th class="px-3 py-3 text-center">負</th>
-                <th class="px-3 py-3 text-center">得</th>
-                <th class="px-3 py-3 text-center">失</th>
-                <th class="px-3 py-3 text-center">球差</th>
-                <th class="px-4 py-3 text-center">積分</th>
-                <th class="px-4 py-3 text-right">備註</th>
-              </tr>
-            </thead>
-            <tbody id="hk1d-standings-tbody" class="divide-y divide-slate-800/60"></tbody>
-          </table>
-        </div>
+        <select id="hkt-status-filter" onchange="handleHkTeamStatusChange()" class="rounded-xl border border-slate-700 bg-stadium-950 px-3 py-2 text-xs font-semibold text-white focus:border-hkpl-red focus:outline-none">
+          <option value="all">全部狀態（即將開賽 + 近期賽果）</option>
+          <option value="upcoming">只看即將開賽</option>
+          <option value="finished">只看近期賽果</option>
+        </select>
       </div>
 
-      <!-- HK1D Top Scorers Section -->
-      <div id="hk1d-scorers-card" class="hidden space-y-5">
-        <!-- HK1D Top 3 Podium Cards -->
-        <div id="hk1d-scorers-podium" class="grid grid-cols-1 gap-4 md:grid-cols-3"></div>
-
-        <!-- HK1D Full Top Scorers Table -->
-        <div class="overflow-hidden rounded-3xl border border-slate-800/90 glass-card shadow-xl">
-          <div class="flex flex-col gap-3 border-b border-slate-800 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h3 class="text-base sm:text-lg font-black text-white">2026/27 香港甲組聯賽神射手榜</h3>
-              <p class="text-xs text-slate-400">只統計香港甲組聯賽入球 · 點擊球員所屬甲組球會可篩選該隊賽程</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <select id="hk1d-scorers-team-filter" onchange="handleHk1dScorersFilterChange()" class="rounded-xl border border-slate-700 bg-stadium-950 px-3 py-1.5 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none">
-                <option value="all">全部甲組球會球員</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full min-w-[640px] text-left text-xs sm:text-sm">
-              <thead>
-                <tr class="border-b border-slate-800/80 bg-stadium-950/60 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  <th class="px-4 py-3 text-center w-14">排名</th>
-                  <th class="px-4 py-3">球員</th>
-                  <th class="px-4 py-3">甲組球會</th>
-                  <th class="px-3 py-3 text-center">位置</th>
-                  <th class="px-3 py-3 text-center">上陣</th>
-                  <th class="px-3 py-3 text-center">場均入球</th>
-                  <th class="px-4 py-3 text-right w-40">入球</th>
-                </tr>
-              </thead>
-              <tbody id="hk1d-scorers-tbody" class="divide-y divide-slate-800/60"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+      <!-- HK Team Matches Grid -->
+      <div id="hkteam-matches-grid" class="grid grid-cols-1 gap-4 lg:grid-cols-2"></div>
     </section>
 
     <!-- ==================== PANEL: OVERSEAS HK PLAYERS (CSL & CL1) ==================== -->
@@ -727,12 +692,24 @@
         <div class="space-y-3">
           <div class="text-xs font-bold uppercase tracking-wider text-slate-300">資料來源模式</div>
 
+          <!-- Mode 0: GitHub Pages Zero-Touch Auto Sync -->
+          <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-950/20 p-4 hover:border-emerald-400 transition-all">
+            <input type="radio" name="data-source-mode" value="auto" class="mt-1 accent-emerald-400" onchange="toggleSourceFields()" />
+            <div class="w-full">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold text-white">模式 0：GitHub Pages 零手動全自動更新（推薦預設）</span>
+                <span class="rounded-md bg-emerald-500/20 border border-emerald-500/35 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300">免設定</span>
+              </div>
+              <p class="mt-1 text-xs text-slate-300">自動定時讀取同目錄的 <code class="text-emerald-300">./hkpl-latest.json</code>（由 GitHub Actions 定時寫入最新賽果與積分榜）；若尚未部署自動腳本，會無縫降級顯示內置 2026/27 最新快照。</p>
+            </div>
+          </label>
+
           <!-- Mode 1: Built-in -->
           <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-700 bg-stadium-950/70 p-4 hover:border-hkpl-blue transition-all">
             <input type="radio" name="data-source-mode" value="builtin" class="mt-1 accent-hkpl-blue" onchange="toggleSourceFields()" />
             <div>
-              <div class="text-sm font-bold text-white">模式 1：內置 2026/27 港超聯及香港甲組最新快照</div>
-              <p class="mt-1 text-xs text-slate-400">零設定即開即用，包含 2026/27 賽季港超聯、香港甲組（含排名及神射手榜）及外流港將最新資料，並保持定時心跳更新。</p>
+              <div class="text-sm font-bold text-white">模式 1：內置 2026/27 港超聯、香港甲組及港隊快照</div>
+              <p class="mt-1 text-xs text-slate-400">純離線內置模式，只使用網頁內建之最新資料快照，不向外部讀取 JSON 檔案。</p>
             </div>
           </label>
 
@@ -778,6 +755,19 @@
           </button>
         </div>
 
+        <!-- PWA Home Screen Quick Guide inside Settings -->
+        <div class="rounded-2xl border border-slate-800 bg-stadium-950/70 p-4 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-white">📱 手機全螢幕 App 模式（加至主畫面）</span>
+            <button type="button" onclick="handlePwaInstallClick()" class="rounded-lg bg-emerald-500/20 border border-emerald-500/35 px-2.5 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500 hover:text-stadium-950 transition-all">立即安裝／查看步驟</button>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            iOS Safari 請點底部分享鈕「⬆︎」→「加入主畫面」；Android Chrome 可直接點擊上方「加至主畫面」按鈕，即可像原生 App 一樣全螢幕開啟，免除每次輸入網址。
+          </p>
+        </div>
+      </div>
+
+      <!-- Modal Body: Tab 2 (Club Logos Manager) -->
         <div id="logos-manager-list" class="space-y-2.5 max-h-[45vh] overflow-y-auto pr-1"></div>
       </div>
 
@@ -850,6 +840,21 @@
       '梅州客家':   { primary: '#B91C1C', secondary: '#FFFFFF', text: '#FFFFFF', mono: '梅州', enWiki: 'Meizhou Hakka F.C.',           zhWiki: '梅州客家足球俱乐部' },
       '山東泰山':   { primary: '#EA580C', secondary: '#FFFFFF', text: '#FFFFFF', mono: '泰山', enWiki: 'Shandong Taishan F.C.',        zhWiki: '山东泰山足球俱乐部' },
       '成都蓉城':   { primary: '#DC2626', secondary: '#FDE047', text: '#FFFFFF', mono: '蓉城', enWiki: 'Chengdu Rongcheng F.C.',       zhWiki: '成都蓉城足球俱乐部' }
+    };
+
+    // 香港代表隊及國際賽對手徽章（純視覺旗幟＋簡稱，零破圖）
+    const HKTEAM_TEAMS = {
+      '香港':     { flag: '🇭🇰', primary: '#E11D48', secondary: '#FFFFFF', text: '#FFFFFF', mono: '香港' },
+      '廣東隊':   { flag: '🇨🇳', primary: '#B91C1C', secondary: '#FACC15', text: '#FFFFFF', mono: '廣東' },
+      '新加坡':   { flag: '🇸🇬', primary: '#DC2626', secondary: '#FFFFFF', text: '#FFFFFF', mono: '星洲' },
+      '印度':     { flag: '🇮🇳', primary: '#0284C7', secondary: '#F97316', text: '#FFFFFF', mono: '印度' },
+      '孟加拉':   { flag: '🇧🇩', primary: '#15803D', secondary: '#DC2626', text: '#FFFFFF', mono: '孟加' },
+      '中華台北': { flag: '🇹🇼', primary: '#1D4ED8', secondary: '#FFFFFF', text: '#FFFFFF', mono: '台北' },
+      '日本':     { flag: '🇯🇵', primary: '#1E3A8A', secondary: '#FFFFFF', text: '#FFFFFF', mono: '日本' },
+      '韓國':     { flag: '🇰🇷', primary: '#E11D48', secondary: '#1D4ED8', text: '#FFFFFF', mono: '韓國' },
+      '中國':     { flag: '🇨🇳', primary: '#DC2626', secondary: '#FACC15', text: '#FFFFFF', mono: '中國' },
+      '澳門':     { flag: '🇲🇴', primary: '#0D9488', secondary: '#FACC15', text: '#FFFFFF', mono: '澳門' },
+      '菲律賓':   { flag: '🇵🇭', primary: '#2563EB', secondary: '#FACC15', text: '#FFFFFF', mono: '菲國' }
     };
 
     const LOGO_CACHE_KEY = 'hkpl_club_logos_cache_v3';
@@ -935,6 +940,14 @@
     }
 
     function renderTeamCrest(teamName, sizeClass = 'h-10 w-10') {
+      if (HKTEAM_TEAMS[teamName]) {
+        const meta = HKTEAM_TEAMS[teamName];
+        return `
+          <div class="${sizeClass} shrink-0 rounded-xl bg-stadium-950/95 border border-slate-700/80 shadow-md flex items-center justify-center text-xl sm:text-2xl select-none" title="${escapeHtml(teamName)}">
+            ${meta.flag}
+          </div>
+        `;
+      }
       const { url } = getTeamLogoInfo(teamName);
       if (!url) {
         return generateFallbackShieldSVG(teamName, sizeClass);
@@ -1129,22 +1142,59 @@
     ];
 
     const BUILTIN_MATCHES = [
-      // --- HKPL Upcoming Fixtures (2027 Jan) ---
-      { id: 'hkpl-2627-101', competition: '港超聯', round: '第 11 輪', home: '高力北區', away: '東方', kickoffISO: '2027-01-01T15:00:00+08:00', venue: '北區運動場', status: 'upcoming', homeScore: null, awayScore: null, featured: true },
-      { id: 'hkpl-2627-102', competition: '港超聯', round: '第 11 輪', home: '傑志', away: '理文', kickoffISO: '2027-01-03T18:00:00+08:00', venue: '旺角大球場', status: 'upcoming', homeScore: null, awayScore: null },
-      { id: 'hkpl-2627-103', competition: '港超聯', round: '第 11 輪', home: '大埔', away: '冠忠南區', kickoffISO: '2027-01-04T15:00:00+08:00', venue: '大埔運動場', status: 'upcoming', homeScore: null, awayScore: null },
-      { id: 'hkpl-2627-104', competition: '港超聯', round: '第 11 輪', home: '港會', away: '東區', kickoffISO: '2027-01-04T16:30:00+08:00', venue: '香港足球會足球場', status: 'upcoming', homeScore: null, awayScore: null },
-      { id: 'hkpl-2627-105', competition: '港超聯', round: '第 11 輪', home: '和富九龍城', away: '至尊沙田', kickoffISO: '2027-01-05T15:00:00+08:00', venue: '深水埗運動場', status: 'upcoming', homeScore: null, awayScore: null },
-      { id: 'hkpl-2627-106', competition: '高級組銀牌', round: '四強', home: '理文', away: '高力北區', kickoffISO: '2027-01-10T18:00:00+08:00', venue: '將軍澳運動場', status: 'upcoming', homeScore: null, awayScore: null },
-      { id: 'hkpl-2627-107', competition: '高級組銀牌', round: '四強', home: '東方', away: '傑志', kickoffISO: '2027-01-11T15:00:00+08:00', venue: '旺角大球場', status: 'upcoming', homeScore: null, awayScore: null },
-      { id: 'hkpl-2627-108', competition: '港超聯', round: '第 12 輪', home: '冠忠南區', away: '標準流浪', kickoffISO: '2027-01-17T15:00:00+08:00', venue: '香港仔運動場', status: 'upcoming', homeScore: null, awayScore: null },
-      // --- HKPL Recent Completed Results (2026 Dec) ---
-      { id: 'hkpl-2627-095', competition: '港超聯', round: '第 10 輪', home: '東方', away: '理文', kickoffISO: '2026-12-21T18:00:00+08:00', venue: '旺角大球場', status: 'finished', homeScore: 2, awayScore: 1 },
-      { id: 'hkpl-2627-094', competition: '港超聯', round: '第 10 輪', home: '傑志', away: '大埔', kickoffISO: '2026-12-20T18:00:00+08:00', venue: '旺角大球場', status: 'finished', homeScore: 3, awayScore: 1 },
-      { id: 'hkpl-2627-093', competition: '港超聯', round: '第 10 輪', home: '高力北區', away: '標準流浪', kickoffISO: '2026-12-20T15:00:00+08:00', venue: '北區運動場', status: 'finished', homeScore: 2, awayScore: 2 },
-      { id: 'hkpl-2627-092', competition: '港超聯', round: '第 10 輪', home: '至尊沙田', away: '冠忠南區', kickoffISO: '2026-12-19T15:00:00+08:00', venue: '斧山道運動場', status: 'finished', homeScore: 2, awayScore: 0 },
-      { id: 'hkpl-2627-091', competition: '港超聯', round: '第 10 輪', home: '東區', away: '和富九龍城', kickoffISO: '2026-12-14T15:00:00+08:00', venue: '小西灣運動場', status: 'finished', homeScore: 1, awayScore: 1 },
-      { id: 'hkpl-2627-090', competition: '港超聯', round: '第 9 輪', home: '標準流浪', away: '港會', kickoffISO: '2026-12-13T15:00:00+08:00', venue: '青衣運動場', status: 'finished', homeScore: 2, awayScore: 1 }
+      // --- HKPL & Cup Upcoming Fixtures (2027 Jan - Feb) ---
+      { id: 'hkpl-2627-101', competition: '港超聯', round: '第 11 輪', home: '高力北區', away: '東方', kickoffISO: '2027-01-01T15:00:00+08:00', venue: '北區運動場', status: 'upcoming', homeScore: null, awayScore: null, featured: true, broadcast: ['港台電視 32', '東網直播'], ticketInfo: '正價 $80 / 特惠 $40', previewNote: '元旦焦點大戰！高力北區主場迎戰東方，爭奪聯賽前二位置。' },
+      { id: 'hkpl-2627-102', competition: '港超聯', round: '第 11 輪', home: '傑志', away: '理文', kickoffISO: '2027-01-03T18:00:00+08:00', venue: '旺角大球場', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['港台電視 32', '東網直播', 'YouTube'], ticketInfo: '正價 $100 / 特惠 $40', previewNote: '榜首雙雄正面交鋒！傑志暫落後理文 1 分且少踢 1 場，勢必激戰連場。' },
+      { id: 'hkpl-2627-103', competition: '港超聯', round: '第 11 輪', home: '大埔', away: '冠忠南區', kickoffISO: '2027-01-04T15:00:00+08:00', venue: '大埔運動場', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['東網直播'], ticketInfo: '正價 $80 / 特惠 $40' },
+      { id: 'hkpl-2627-104', competition: '港超聯', round: '第 11 輪', home: '港會', away: '東區', kickoffISO: '2027-01-04T16:30:00+08:00', venue: '香港足球會足球場', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['東網直播'], ticketInfo: '正價 $80 / 特惠 $30' },
+      { id: 'hkpl-2627-105', competition: '港超聯', round: '第 11 輪', home: '和富九龍城', away: '至尊沙田', kickoffISO: '2027-01-05T15:00:00+08:00', venue: '深水埗運動場', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['東網直播'], ticketInfo: '正價 $80 / 特惠 $40' },
+      { id: 'hkpl-2627-106', competition: '高級組銀牌', round: '四強', home: '理文', away: '高力北區', kickoffISO: '2027-01-10T18:00:00+08:00', venue: '將軍澳運動場', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['港台電視 32', '東網直播'], ticketInfo: '正價 $100 / 特惠 $40', previewNote: '一場過淘汰賽，法定時間打和將進行加時及互射十二碼。' },
+      { id: 'hkpl-2627-107', competition: '高級組銀牌', round: '四強', home: '東方', away: '傑志', kickoffISO: '2027-01-11T15:00:00+08:00', venue: '旺角大球場', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['港台電視 32', '東網直播', 'YouTube'], ticketInfo: '正價 $100 / 特惠 $40', previewNote: '傳統勁旅旺角大球場夜戰，勝方晉級農曆新年銀牌決賽。' },
+      { id: 'hkpl-2627-108', competition: '港超聯', round: '第 12 輪', home: '冠忠南區', away: '標準流浪', kickoffISO: '2027-01-17T15:00:00+08:00', venue: '香港仔運動場', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['東網直播'], ticketInfo: '正價 $80 / 特惠 $40' },
+      { id: 'hkpl-2627-109', competition: '足總盃', round: '四強', home: '傑志', away: '大埔', kickoffISO: '2027-01-24T15:00:00+08:00', venue: '旺角大球場', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['港台電視 32', '東網直播'], ticketInfo: '正價 $100 / 特惠 $40', previewNote: '足總盃冠軍可獲來季亞冠二級聯賽參賽資格。' },
+      { id: 'hkpl-2627-110', competition: '足總盃', round: '四強', home: '理文', away: '東方', kickoffISO: '2027-01-25T18:00:00+08:00', venue: '旺角大球場', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['港台電視 32', '東網直播'], ticketInfo: '正價 $100 / 特惠 $40' },
+      { id: 'hkpl-2627-111', competition: '菁英盃', round: '四強', home: '標準流浪', away: '冠忠南區', kickoffISO: '2027-02-07T15:00:00+08:00', venue: '旺角大球場', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['東網直播', 'YouTube'], ticketInfo: '正價 $80 / 特惠 $30', previewNote: '各隊須派出至少 3 名 U22 本地適齡球員上陣。' },
+      { id: 'hkpl-2627-112', competition: '菁英盃', round: '四強', home: '傑志', away: '高力北區', kickoffISO: '2027-02-08T15:00:00+08:00', venue: '旺角大球場', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['東網直播', 'YouTube'], ticketInfo: '正價 $80 / 特惠 $30' },
+      // --- HKPL & Cup Recent Completed Results (2026 Dec) ---
+      { id: 'hkpl-2627-095', competition: '港超聯', round: '第 10 輪', home: '東方', away: '理文', kickoffISO: '2026-12-21T18:00:00+08:00', venue: '旺角大球場', status: 'finished', homeScore: 2, awayScore: 1, broadcast: ['港台電視 32', '東網直播'], attendance: '3,418 人', events: [{ min: "19'", player: '大久保優', team: 'home' }, { min: "54'", player: '巴科爾', team: 'away' }, { min: "82'", player: '大久保優', team: 'home' }] },
+      { id: 'hkpl-2627-094', competition: '港超聯', round: '第 10 輪', home: '傑志', away: '大埔', kickoffISO: '2026-12-20T18:00:00+08:00', venue: '旺角大球場', status: 'finished', homeScore: 3, awayScore: 1, broadcast: ['港台電視 32', '東網直播'], attendance: '2,965 人', events: [{ min: "12'", player: '艾華頓', team: 'home' }, { min: "37'", player: '保連奴', team: 'away' }, { min: "63'", player: '阿祖安', team: 'home' }, { min: "88'", player: '祖連奴', team: 'home' }] },
+      { id: 'hkpl-2627-093', competition: '港超聯', round: '第 10 輪', home: '高力北區', away: '標準流浪', kickoffISO: '2026-12-20T15:00:00+08:00', venue: '北區運動場', status: 'finished', homeScore: 2, awayScore: 2, broadcast: ['東網直播'], attendance: '1,120 人', events: [{ min: "26'", player: '格蘭特', team: 'home' }, { min: "44'", player: '法華利', team: 'away' }, { min: "71'", player: '艾路保利達', team: 'home' }, { min: "90+2'", player: '劉智樂', team: 'away' }] },
+      { id: 'hkpl-2627-092', competition: '港超聯', round: '第 10 輪', home: '至尊沙田', away: '冠忠南區', kickoffISO: '2026-12-19T15:00:00+08:00', venue: '斧山道運動場', status: 'finished', homeScore: 2, awayScore: 0, broadcast: ['東網直播'], attendance: '842 人', events: [{ min: "33'", player: '占士史葛', team: 'home' }, { min: "76'", player: '羅港威', team: 'home' }] },
+      { id: 'hkpl-2627-091', competition: '港超聯', round: '第 10 輪', home: '東區', away: '和富九龍城', kickoffISO: '2026-12-14T15:00:00+08:00', venue: '小西灣運動場', status: 'finished', homeScore: 1, awayScore: 1, broadcast: ['東網直播'], attendance: '785 人', events: [{ min: "41'", player: '馬卡雷拿', team: 'home' }, { min: "68'", player: '許嘉樂', team: 'away' }] },
+      { id: 'hkpl-2627-090', competition: '港超聯', round: '第 9 輪', home: '標準流浪', away: '港會', kickoffISO: '2026-12-13T15:00:00+08:00', venue: '青衣運動場', status: 'finished', homeScore: 2, awayScore: 1, broadcast: ['東網直播'], attendance: '612 人', events: [{ min: "28'", player: '法華利', team: 'home' }, { min: "52'", player: '洛迪古斯', team: 'away' }, { min: "79'", player: '林衍廷', team: 'home' }] }
+    ];
+
+    // --- 2026/27 本地盃賽淘汰賽對陣圖數據（四強 → 決賽） ---
+    const BUILTIN_CUP_BRACKETS = {
+      '高級組銀牌': {
+        subtitle: '2026/27 高級組銀牌賽 · 傳統賀歲盃賽',
+        sf1: { home: '理文', away: '高力北區', date: '1月10日 18:00', venue: '將軍澳運動場', homeScore: null, awayScore: null, status: 'upcoming', winner: null },
+        sf2: { home: '東方', away: '傑志', date: '1月11日 15:00', venue: '旺角大球場', homeScore: null, awayScore: null, status: 'upcoming', winner: null },
+        final: { home: '四強 1 勝方', away: '四強 2 勝方', date: '2月17日 (初一) 15:00', venue: '旺角大球場', homeScore: null, awayScore: null, status: 'tbd', champion: null }
+      },
+      '足總盃': {
+        subtitle: '2026/27 香港足總盃 · 冠軍直入亞冠二級聯賽',
+        sf1: { home: '傑志', away: '大埔', date: '1月24日 15:00', venue: '旺角大球場', homeScore: null, awayScore: null, status: 'upcoming', winner: null },
+        sf2: { home: '理文', away: '東方', date: '1月25日 18:00', venue: '旺角大球場', homeScore: null, awayScore: null, status: 'upcoming', winner: null },
+        final: { home: '四強 1 勝方', away: '四強 2 勝方', date: '5月30日 15:00', venue: '旺角大球場', homeScore: null, awayScore: null, status: 'tbd', champion: null }
+      },
+      '菁英盃': {
+        subtitle: '2026/27 賽馬會菁英盃 · U22 青年軍搖籃',
+        sf1: { home: '標準流浪', away: '冠忠南區', date: '2月7日 15:00', venue: '旺角大球場', homeScore: null, awayScore: null, status: 'upcoming', winner: null },
+        sf2: { home: '傑志', away: '高力北區', date: '2月8日 15:00', venue: '旺角大球場', homeScore: null, awayScore: null, status: 'upcoming', winner: null },
+        final: { home: '四強 1 勝方', away: '四強 2 勝方', date: '5月1日 15:00', venue: '旺角大球場', homeScore: null, awayScore: null, status: 'tbd', champion: null }
+      }
+    };
+
+    // --- 2026/27 香港代表隊（港隊）賽程與賽果 ---
+    const BUILTIN_HKTEAM_MATCHES = [
+      { id: 'hkt-2027-01', competition: '省港盃', round: '第 44 屆 首回合', home: '香港', away: '廣東隊', kickoffISO: '2027-01-15T20:00:00+08:00', venue: '香港大球場', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['港台電視 32', 'YouTube'], ticketInfo: '正價 $100 / 特惠 $40', previewNote: '傳統埠際大賽！港隊派出本地主力及 U23 新星迎戰廣東隊。' },
+      { id: 'hkt-2027-02', competition: '省港盃', round: '第 44 屆 次回合', home: '廣東隊', away: '香港', kickoffISO: '2027-01-22T19:30:00+08:00', venue: '廣州越秀山體育場', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['港台電視 32', '廣東體育'], ticketInfo: '作客賽事' },
+      { id: 'hkt-2027-03', competition: '國際友誼賽', round: 'FIFA 國際賽期', home: '香港', away: '菲律賓', kickoffISO: '2027-03-25T20:00:00+08:00', venue: '啟德體育園主場館', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['港台電視 32', 'YouTube'], ticketInfo: '正價 $160 / 特惠 $60', previewNote: '啟德主場館夜戰，為亞洲盃外圍賽關鍵戰役熱身。' },
+      { id: 'hkt-2027-04', competition: '亞洲盃外圍賽', round: '第三圈 分組賽', home: '香港', away: '新加坡', kickoffISO: '2027-03-30T20:00:00+08:00', venue: '啟德體育園主場館', status: 'upcoming', homeScore: null, awayScore: null, broadcast: ['港台電視 32', 'YouTube'], ticketInfo: '正價 $200 / 特惠 $80', previewNote: '出線生死戰！全場紅海坐鎮啟德主場館力爭三分。' },
+      { id: 'hkt-2026-95', competition: '亞洲盃外圍賽', round: '第三圈 分組賽', home: '印度', away: '香港', kickoffISO: '2026-11-17T21:30:00+08:00', venue: '加爾各答鹽湖體育場', status: 'finished', homeScore: 1, awayScore: 1, broadcast: ['港台電視 32'], attendance: '41,280 人', events: [{ min: "34'", player: '安永佳', team: 'away' }, { min: "78'", player: 'Chhetri', team: 'home' }] },
+      { id: 'hkt-2026-94', competition: '亞洲盃外圍賽', round: '第三圈 分組賽', home: '香港', away: '孟加拉', kickoffISO: '2026-10-14T20:00:00+08:00', venue: '香港大球場', status: 'finished', homeScore: 3, awayScore: 0, broadcast: ['港台電視 32', 'YouTube'], attendance: '14,820 人', events: [{ min: "18'", player: '陳晉一', team: 'home' }, { min: "51'", player: '艾華頓', team: 'home' }, { min: "84'", player: '孫銘謙', team: 'home' }] },
+      { id: 'hkt-2026-93', competition: '東亞盃', round: '外圍賽 決賽', home: '香港', away: '中華台北', kickoffISO: '2026-09-08T20:00:00+08:00', venue: '旺角大球場', status: 'finished', homeScore: 2, awayScore: 1, broadcast: ['港台電視 32', 'YouTube'], attendance: '6,388 人', events: [{ min: "24'", player: '安永佳', team: 'home' }, { min: "61'", player: '游耀興', team: 'away' }, { min: "89'", player: '茹子楠', team: 'home' }] }
     ];
 
     // --- 2026/27 香港甲組聯賽獨立數據（HK1D，截至第 13 輪） ---
@@ -1261,7 +1311,10 @@
     const appState = {
       activeTab: 'fixtures',
       filterTeam: 'all',
+      filterCompetition: 'all',
       filterSearch: '',
+      showBracket: false,
+      activeBracketCup: '高級組銀牌',
       scorersFilterTeam: 'all',
       // Hong Kong First Division independent state
       hk1dSubView: 'upcoming',    // 'upcoming' | 'finished' | 'standings' | 'scorers'
@@ -1271,6 +1324,14 @@
       hk1dMatches: [...BUILTIN_HK1D_MATCHES],
       hk1dStandings: [...BUILTIN_HK1D_STANDINGS],
       hk1dTopScorers: [...BUILTIN_HK1D_TOP_SCORERS],
+      // Hong Kong Representative Team state
+      hkTeamComp: 'all',
+      hkTeamStatus: 'all',
+      hkTeamMatches: [...BUILTIN_HKTEAM_MATCHES],
+      // Cup Brackets state
+      cupBrackets: JSON.parse(JSON.stringify(BUILTIN_CUP_BRACKETS)),
+      // Expandable match detail cards
+      expandedMatchIds: new Set(),
       // Overseas HK players state
       overseasLeague: 'all',
       overseasPlayer: 'all',
@@ -1287,8 +1348,10 @@
       countdownTimerId: null,
       clearConfirmPending: false,
       clearConfirmTimerId: null,
+      autoFeedActive: false,
+      deferredPwaPrompt: null,
       settings: {
-        mode: 'builtin',
+        mode: 'auto',
         intervalMs: 300000,
         jsonUrl: '',
         rapidApiKey: '',
@@ -1661,12 +1724,51 @@
       const gcalUrl = buildGoogleCalendarUrl(m);
       const homeWin = isFinished && m.homeScore > m.awayScore;
       const awayWin = isFinished && m.awayScore > m.homeScore;
+      const isExpanded = appState.expandedMatchIds.has(m.id);
+      const hasDetails = Boolean(m.attendance || (Array.isArray(m.events) && m.events.length) || m.previewNote || m.ticketInfo);
+
       const compBadgeClass = accent === 'amber'
         ? 'bg-amber-500/15 border-amber-400/35 text-amber-300'
-        : 'bg-hkpl-blue/15 border-hkpl-blue/30 text-sky-300';
+        : accent === 'red'
+          ? 'bg-hkpl-red/20 border-hkpl-red/40 text-rose-200'
+          : 'bg-hkpl-blue/15 border-hkpl-blue/30 text-sky-300';
       const hoverBorder = accent === 'amber'
         ? 'hover:border-amber-400/60 hover:shadow-amber-500/10'
-        : 'hover:border-hkpl-blue/60 hover:shadow-hkpl-blue/10';
+        : accent === 'red'
+          ? 'hover:border-hkpl-red/60 hover:shadow-hkpl-red/10'
+          : 'hover:border-hkpl-blue/60 hover:shadow-hkpl-blue/10';
+
+      const broadcastHtml = Array.isArray(m.broadcast) && m.broadcast.length
+        ? m.broadcast.map((ch) => `
+            <span class="inline-flex items-center gap-1 rounded-md bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-[10px] font-bold text-rose-200">
+              <span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>${escapeHtml(ch)}
+            </span>
+          `).join('')
+        : '';
+
+      const ticketHtml = m.ticketInfo && !isFinished
+        ? `<span class="inline-flex items-center gap-1 rounded-md bg-stadium-950/90 border border-slate-700/80 px-2 py-0.5 text-[10px] font-semibold text-slate-300">🎟 ${escapeHtml(m.ticketInfo)}</span>`
+        : '';
+
+      const eventsHtml = Array.isArray(m.events) && m.events.length
+        ? `<div class="space-y-1.5">
+             <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">入球紀錄</div>
+             ${m.events.map((ev) => `
+               <div class="flex items-center ${ev.team === 'home' ? 'justify-start' : 'justify-end'} gap-2 text-xs">
+                 ${ev.team === 'home'
+                   ? `<span class="font-mono text-[11px] font-bold text-hkpl-gold">${escapeHtml(ev.min)}</span>
+                      <span class="text-emerald-300">⚽</span>
+                      <span class="font-bold text-white">${escapeHtml(ev.player)}</span>
+                      <span class="text-[10px] text-slate-500">(${escapeHtml(m.home)})</span>`
+                   : `<span class="text-[10px] text-slate-500">(${escapeHtml(m.away)})</span>
+                      <span class="font-bold text-white">${escapeHtml(ev.player)}</span>
+                      <span class="text-emerald-300">⚽</span>
+                      <span class="font-mono text-[11px] font-bold text-hkpl-gold">${escapeHtml(ev.min)}</span>`
+                 }
+               </div>
+             `).join('')}
+           </div>`
+        : '';
 
       return `
         <article class="group relative overflow-hidden rounded-3xl border border-slate-800/90 glass-card p-5 transition-all hover:shadow-xl ${hoverBorder}">
@@ -1715,6 +1817,13 @@
             </div>
           </div>
 
+          ${(broadcastHtml || ticketHtml) ? `
+            <div class="mb-3.5 flex flex-wrap items-center gap-1.5">
+              ${broadcastHtml}
+              ${ticketHtml}
+            </div>
+          ` : ''}
+
           <div class="flex flex-col gap-3 border-t border-slate-800/80 pt-3.5 sm:flex-row sm:items-center sm:justify-between">
             <div class="space-y-1.5">
               ${formatDualKickoffBadges(m.kickoffISO)}
@@ -1724,18 +1833,150 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
                 <span>${escapeHtml(m.venue)}</span>
+                ${m.attendance ? `<span class="text-slate-600">·</span><span class="text-slate-300 font-semibold">👥 ${escapeHtml(m.attendance)}</span>` : ''}
               </div>
             </div>
 
-            <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center justify-center gap-1.5 rounded-xl border ${isFinished ? 'border-slate-700 bg-stadium-950/70 text-slate-300 hover:border-hkpl-blue hover:text-white' : 'border-hkpl-blue/40 bg-hkpl-blue/15 text-sky-300 hover:bg-hkpl-blue hover:text-white'} px-3.5 py-2 text-xs font-bold transition-all active:scale-95 shrink-0">
-              <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span>加入 Google 日曆</span>
-            </a>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              ${hasDetails ? `
+                <button type="button" onclick="toggleMatchDetails('${escapeHtml(m.id)}')"
+                        class="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-700 bg-stadium-950/80 px-3 py-2 text-xs font-bold text-slate-300 hover:border-hkpl-gold hover:text-amber-300 transition-all active:scale-95">
+                  <span>${isExpanded ? '收起詳情' : '賽事詳情'}</span>
+                  <svg class="h-3.5 w-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              ` : ''}
+              <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1.5 rounded-xl border ${isFinished ? 'border-slate-700 bg-stadium-950/70 text-slate-300 hover:border-hkpl-blue hover:text-white' : 'border-hkpl-blue/40 bg-hkpl-blue/15 text-sky-300 hover:bg-hkpl-blue hover:text-white'} px-3.5 py-2 text-xs font-bold transition-all active:scale-95">
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>加入日曆</span>
+              </a>
+            </div>
           </div>
+
+          ${(hasDetails && isExpanded) ? `
+            <div class="mt-3.5 rounded-2xl border border-slate-800 bg-stadium-950/85 p-3.5 space-y-2.5">
+              ${m.attendance ? `<div class="flex items-center justify-between text-xs"><span class="text-slate-400">官方入場人數</span><span class="font-mono font-bold text-emerald-300">${escapeHtml(m.attendance)}</span></div>` : ''}
+              ${m.ticketInfo ? `<div class="flex items-center justify-between text-xs"><span class="text-slate-400">門票資訊</span><span class="font-bold text-slate-200">${escapeHtml(m.ticketInfo)}</span></div>` : ''}
+              ${eventsHtml}
+              ${m.previewNote ? `<div class="text-xs leading-relaxed text-slate-300 border-t border-slate-800/80 pt-2"><span class="font-bold text-sky-300">賽前焦點：</span>${escapeHtml(m.previewNote)}</div>` : ''}
+            </div>
+          ` : ''}
         </article>
+      `;
+    }
+
+    function toggleMatchDetails(matchId) {
+      if (appState.expandedMatchIds.has(matchId)) {
+        appState.expandedMatchIds.delete(matchId);
+      } else {
+        appState.expandedMatchIds.add(matchId);
+      }
+      if (appState.activeTab === 'hkteam') renderHkTeam();
+      else if (appState.activeTab === 'hk1d') renderHk1d();
+      else renderMatches();
+    }
+
+    function setCompetitionFilter(comp) {
+      appState.filterCompetition = comp;
+      if (['高級組銀牌', '足總盃', '菁英盃'].includes(comp)) {
+        appState.activeBracketCup = comp;
+      }
+      renderMatches();
+      if (appState.showBracket) renderCupBracket();
+    }
+
+    function toggleCupBracket() {
+      appState.showBracket = !appState.showBracket;
+      renderCupBracket();
+    }
+
+    function setBracketCup(cupName) {
+      appState.activeBracketCup = cupName;
+      renderCupBracket();
+    }
+
+    function renderCupBracket() {
+      const container = document.getElementById('cup-bracket-container');
+      const body = document.getElementById('cup-bracket-body');
+      const btnText = document.getElementById('btn-toggle-bracket-text');
+      if (!container || !body) return;
+
+      container.classList.toggle('hidden', !appState.showBracket);
+      if (btnText) btnText.textContent = appState.showBracket ? '隱藏淘汰賽對陣圖' : '盃賽淘汰賽對陣圖';
+      if (!appState.showBracket) return;
+
+      ['高級組銀牌', '足總盃', '菁英盃'].forEach((cup) => {
+        const b = document.getElementById(`bracket-tab-${cup}`);
+        if (!b) return;
+        b.className = appState.activeBracketCup === cup
+          ? 'rounded-lg px-3 py-1.5 text-xs font-bold bg-hkpl-gold text-stadium-950 shadow-sm transition-all'
+          : 'rounded-lg px-3 py-1.5 text-xs font-bold text-slate-400 hover:text-white transition-all';
+      });
+
+      const data = (appState.cupBrackets || BUILTIN_CUP_BRACKETS)[appState.activeBracketCup] || BUILTIN_CUP_BRACKETS['高級組銀牌'];
+
+      const renderTieCard = (label, tie, isFinal = false) => {
+        const hasCrestH = Boolean(TEAMS[tie.home]);
+        const hasCrestA = Boolean(TEAMS[tie.away]);
+        const scoreH = tie.homeScore !== null && tie.homeScore !== undefined ? tie.homeScore : '-';
+        const scoreA = tie.awayScore !== null && tie.awayScore !== undefined ? tie.awayScore : '-';
+        return `
+          <div class="rounded-2xl border ${isFinal ? 'border-hkpl-gold/50 bg-gradient-to-br from-amber-500/15 via-stadium-950/90 to-stadium-950/95' : 'border-slate-800 bg-stadium-950/85'} p-4 space-y-2.5 shadow-lg">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-extrabold ${isFinal ? 'text-hkpl-gold' : 'text-sky-300'}">${escapeHtml(label)}</span>
+              <span class="text-slate-400 font-mono">${escapeHtml(tie.date)}</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between rounded-xl bg-stadium-900/90 border border-slate-800/80 px-3 py-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${hasCrestH ? renderTeamCrest(tie.home, 'h-7 w-7') : `<div class="h-7 w-7 rounded-lg bg-slate-800 flex items-center justify-center text-[10px] font-bold text-slate-400">待定</div>`}
+                  <span class="truncate text-xs sm:text-sm font-bold ${hasCrestH ? 'text-white' : 'text-slate-400'}">${escapeHtml(tie.home)}</span>
+                </div>
+                <span class="font-mono text-sm font-black text-slate-300">${scoreH}</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl bg-stadium-900/90 border border-slate-800/80 px-3 py-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${hasCrestA ? renderTeamCrest(tie.away, 'h-7 w-7') : `<div class="h-7 w-7 rounded-lg bg-slate-800 flex items-center justify-center text-[10px] font-bold text-slate-400">待定</div>`}
+                  <span class="truncate text-xs sm:text-sm font-bold ${hasCrestA ? 'text-white' : 'text-slate-400'}">${escapeHtml(tie.away)}</span>
+                </div>
+                <span class="font-mono text-sm font-black text-slate-300">${scoreA}</span>
+              </div>
+            </div>
+            <div class="text-[10px] text-slate-400 flex items-center gap-1">
+              <span>📍 ${escapeHtml(tie.venue)}</span>
+            </div>
+          </div>
+        `;
+      };
+
+      body.innerHTML = `
+        <p class="mb-4 text-xs text-slate-400">${escapeHtml(data.subtitle)}</p>
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_auto_1fr_auto_180px] lg:items-center">
+          <div class="space-y-4">
+            ${renderTieCard('四強 1 (Semi-Final 1)', data.sf1)}
+            ${renderTieCard('四強 2 (Semi-Final 2)', data.sf2)}
+          </div>
+          <div class="hidden lg:flex flex-col items-center justify-center text-slate-600 font-black">
+            <div class="h-16 w-6 border-r-2 border-t-2 border-slate-700 rounded-tr-xl"></div>
+            <div class="w-4 border-t-2 border-slate-700"></div>
+            <div class="h-16 w-6 border-r-2 border-b-2 border-slate-700 rounded-br-xl"></div>
+          </div>
+          <div>
+            ${renderTieCard('🏆 決賽 (FINAL)', data.final, true)}
+          </div>
+          <div class="hidden lg:flex items-center justify-center">
+            <div class="w-6 border-t-2 border-hkpl-gold/50"></div>
+          </div>
+          <div class="flex flex-col items-center justify-center rounded-2xl border border-hkpl-gold/30 bg-hkpl-gold/10 p-4 text-center">
+            <div class="text-3xl">🏆</div>
+            <div class="mt-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-300">${escapeHtml(appState.activeBracketCup)} 冠軍</div>
+            <div class="mt-1 text-sm font-black text-white">${escapeHtml(data.final.champion || '敬請期待')}</div>
+          </div>
+        </div>
       `;
     }
 
@@ -1746,6 +1987,7 @@
 
       return appState.matches
         .filter((m) => m.status === targetStatus)
+        .filter((m) => appState.filterCompetition === 'all' || m.competition === appState.filterCompetition)
         .filter((m) => appState.filterTeam === 'all' || m.home === appState.filterTeam || m.away === appState.filterTeam)
         .filter((m) => {
           if (!q) return true;
@@ -1765,20 +2007,29 @@
     }
 
     function renderMatches() {
+      const comps = ['all', '港超聯', '高級組銀牌', '足總盃', '菁英盃'];
+      comps.forEach((c) => {
+        const pill = document.getElementById(`comp-pill-${c}`);
+        if (!pill) return;
+        pill.className = appState.filterCompetition === c
+          ? 'rounded-xl px-3 py-1.5 text-xs font-bold bg-hkpl-blue text-white shadow-sm transition-all'
+          : 'rounded-xl px-3 py-1.5 text-xs font-bold bg-stadium-950 text-slate-400 border border-slate-800 hover:text-white transition-all';
+      });
+
       const grid = document.getElementById('matches-grid');
       if (!grid) return;
 
       const list = getFilteredMatches();
       const clearBtn = document.getElementById('btn-clear-filter');
       if (clearBtn) {
-        clearBtn.classList.toggle('hidden', appState.filterTeam === 'all' && !appState.filterSearch.trim());
+        clearBtn.classList.toggle('hidden', appState.filterTeam === 'all' && appState.filterCompetition === 'all' && !appState.filterSearch.trim());
       }
 
       if (!list.length) {
         grid.innerHTML = `
           <div class="col-span-full rounded-3xl border border-slate-800 bg-stadium-900/60 p-10 text-center">
-            <p class="text-sm font-bold text-slate-300">找不到符合條件的港超賽事</p>
-            <p class="mt-1 text-xs text-slate-500">請嘗試切換分頁或清除球會／關鍵字篩選</p>
+            <p class="text-sm font-bold text-slate-300">找不到符合條件的港超或盃賽賽事</p>
+            <p class="mt-1 text-xs text-slate-500">請嘗試切換「即將開賽 / 最新賽果」或清除盃賽、球會與關鍵字篩選</p>
           </div>
         `;
         return;
@@ -2112,6 +2363,66 @@
       }
 
       grid.innerHTML = list.map((m) => renderMatchCardHTML(m, 'amber')).join('');
+    }
+
+    // =========================================================================
+    // 6A-2. HONG KONG REPRESENTATIVE TEAM (香港代表隊) RENDERING & FILTERING
+    // =========================================================================
+    function setHkTeamComp(comp) {
+      appState.hkTeamComp = comp;
+      renderHkTeam();
+    }
+
+    function handleHkTeamStatusChange() {
+      appState.hkTeamStatus = document.getElementById('hkt-status-filter')?.value || 'all';
+      renderHkTeam();
+    }
+
+    function getFilteredHkTeamMatches() {
+      return (appState.hkTeamMatches || [])
+        .filter((m) => appState.hkTeamComp === 'all' || m.competition === appState.hkTeamComp)
+        .filter((m) => appState.hkTeamStatus === 'all' || m.status === appState.hkTeamStatus)
+        .sort((a, b) => {
+          if (a.status !== b.status) return a.status === 'upcoming' ? -1 : 1;
+          const tA = new Date(a.kickoffISO).getTime();
+          const tB = new Date(b.kickoffISO).getTime();
+          return a.status === 'upcoming' ? tA - tB : tB - tA;
+        });
+    }
+
+    function renderHkTeam() {
+      const comps = ['all', '亞洲盃外圍賽', '東亞盃', '省港盃', '國際友誼賽'];
+      comps.forEach((c) => {
+        const btn = document.getElementById(`hkt-comp-${c}`);
+        if (!btn) return;
+        btn.className = appState.hkTeamComp === c
+          ? 'rounded-xl px-3 py-1.5 text-xs font-bold bg-gradient-to-r from-hkpl-red to-rose-500 text-white shadow-sm transition-all'
+          : 'rounded-xl px-3 py-1.5 text-xs font-bold bg-stadium-950 text-slate-400 border border-slate-800 hover:text-white transition-all';
+      });
+
+      const grid = document.getElementById('hkteam-matches-grid');
+      if (!grid) return;
+      const list = getFilteredHkTeamMatches();
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl border border-slate-800 bg-stadium-900/60 p-10 text-center">
+            <p class="text-sm font-bold text-slate-300">暫無符合篩選條件的香港代表隊賽事</p>
+            <p class="mt-1 text-xs text-slate-500">請切換賽事類型或狀態篩選</p>
+          </div>
+        `;
+        return;
+      }
+      grid.innerHTML = list.map((m) => renderMatchCardHTML(m, 'red')).join('');
+    }
+
+    function exportHkTeamICS() {
+      const list = getFilteredHkTeamMatches();
+      if (!list.length) {
+        showToast('目前篩選條件下沒有可匯出的港隊賽事', 'warn');
+        return;
+      }
+      downloadICSFile(list, '香港代表隊賽程 2026/27', 'HK-Representative-Team-2026-27.ics');
+      showToast(`已匯出 ${list.length} 場香港代表隊賽事至 .ics 日曆檔`, 'success');
     }
 
     // =========================================================================
@@ -2464,9 +2775,11 @@
       updateHeaderTzBadge();
       renderHeroBanner();
       renderMatches();
+      renderCupBracket();
       renderStandings();
       renderTopScorers();
       renderHk1d();
+      renderHkTeam();
       renderOverseas();
       renderVenues();
       updateLastUpdatedLabel();
@@ -2478,13 +2791,15 @@
     function switchMainTab(tabName) {
       appState.activeTab = tabName;
 
-      const tabs = ['fixtures', 'results', 'standings', 'scorers', 'hk1d', 'overseas', 'venues', 'legal'];
+      const tabs = ['fixtures', 'results', 'standings', 'scorers', 'hk1d', 'hkteam', 'overseas', 'venues', 'legal'];
       tabs.forEach((t) => {
         const btn = document.getElementById(`tab-${t}`);
         if (!btn) return;
         if (t === tabName) {
           if (t === 'hk1d') {
             btn.className = 'tab-btn rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-hkpl-gold text-stadium-950 shadow-md shadow-amber-500/25 transition-all';
+          } else if (t === 'hkteam') {
+            btn.className = 'tab-btn rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold bg-gradient-to-r from-hkpl-red to-rose-500 text-white shadow-md shadow-hkpl-red/30 transition-all';
           } else {
             btn.className = 'tab-btn rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold bg-gradient-to-r from-hkpl-blue to-sky-500 text-white shadow-md shadow-hkpl-blue/25 transition-all';
           }
@@ -2493,7 +2808,7 @@
         }
       });
 
-      // Keep HKPL Hero Banner strictly on HKPL tabs so HK1D & HKPL never mix visually
+      // Keep HKPL Hero Banner strictly on HKPL tabs so HK1D / HK Team / HKPL never mix visually
       const heroEl = document.getElementById('hero-banner');
       if (heroEl) {
         const showHkplHero = ['fixtures', 'results', 'standings', 'scorers', 'venues'].includes(tabName);
@@ -2504,15 +2819,19 @@
       document.getElementById('panel-standings').classList.toggle('hidden', tabName !== 'standings');
       document.getElementById('panel-scorers').classList.toggle('hidden', tabName !== 'scorers');
       document.getElementById('panel-hk1d').classList.toggle('hidden', tabName !== 'hk1d');
+      document.getElementById('panel-hkteam').classList.toggle('hidden', tabName !== 'hkteam');
       document.getElementById('panel-overseas').classList.toggle('hidden', tabName !== 'overseas');
       document.getElementById('panel-venues').classList.toggle('hidden', tabName !== 'venues');
       document.getElementById('panel-legal').classList.toggle('hidden', tabName !== 'legal');
 
       if (tabName === 'fixtures' || tabName === 'results') {
         renderMatches();
+        renderCupBracket();
       } else if (tabName === 'hk1d') {
         renderHk1d();
         fetchHk1dClubLogos();
+      } else if (tabName === 'hkteam') {
+        renderHkTeam();
       } else if (tabName === 'overseas') {
         renderOverseas();
         fetchOverseasClubLogos();
@@ -2573,6 +2892,7 @@
 
     function clearFilters() {
       appState.filterTeam = 'all';
+      appState.filterCompetition = 'all';
       appState.filterSearch = '';
       const sel = document.getElementById('filter-team');
       const inp = document.getElementById('filter-search');
@@ -2710,14 +3030,35 @@
     }
 
     // =========================================================================
-    // 8. AUTO-SYNC ENGINE (BUILTIN / CUSTOM JSON / API-FOOTBALL)
+    // 8. AUTO-SYNC ENGINE (GITHUB PAGES AUTO / BUILTIN / CUSTOM JSON / API-FOOTBALL)
     // =========================================================================
     function updateSourceModeBadge() {
       const badge = document.getElementById('source-mode-badge');
       if (!badge) return;
-      if (appState.settings.mode === 'json') badge.textContent = '自訂 JSON';
-      else if (appState.settings.mode === 'apifootball') badge.textContent = 'API-Football';
-      else badge.textContent = '內置快照';
+      if (appState.settings.mode === 'auto') {
+        badge.textContent = appState.autoFeedActive ? 'GitHub 自動同步' : '自動模式 (內置)';
+      } else if (appState.settings.mode === 'json') {
+        badge.textContent = '自訂 JSON';
+      } else if (appState.settings.mode === 'apifootball') {
+        badge.textContent = 'API-Football';
+      } else {
+        badge.textContent = '內置快照';
+      }
+    }
+
+    function applyJsonFeedData(data) {
+      if (!data || typeof data !== 'object') return;
+      if (Array.isArray(data.matches) && data.matches.length) appState.matches = data.matches;
+      if (Array.isArray(data.standings) && data.standings.length) appState.standings = data.standings;
+      if (Array.isArray(data.topScorers) && data.topScorers.length) appState.topScorers = data.topScorers;
+      if (Array.isArray(data.hk1dMatches) && data.hk1dMatches.length) appState.hk1dMatches = data.hk1dMatches;
+      if (Array.isArray(data.hk1dStandings) && data.hk1dStandings.length) appState.hk1dStandings = data.hk1dStandings;
+      if (Array.isArray(data.hk1dTopScorers) && data.hk1dTopScorers.length) appState.hk1dTopScorers = data.hk1dTopScorers;
+      if (Array.isArray(data.hkTeamMatches) && data.hkTeamMatches.length) appState.hkTeamMatches = data.hkTeamMatches;
+      if (data.cupBrackets && typeof data.cupBrackets === 'object') appState.cupBrackets = data.cupBrackets;
+      if (Array.isArray(data.overseasPlayers) && data.overseasPlayers.length) appState.overseasPlayers = data.overseasPlayers;
+      if (Array.isArray(data.overseasMatches) && data.overseasMatches.length) appState.overseasMatches = data.overseasMatches;
+      if (data.logos && typeof data.logos === 'object') Object.assign(logoStore.api, data.logos);
     }
 
     function updateLastUpdatedLabel() {
@@ -2749,23 +3090,40 @@
 
       try {
         const mode = appState.settings.mode;
-        updateSourceModeBadge();
+        appState.autoFeedActive = false;
 
-        if (mode === 'json' && appState.settings.jsonUrl) {
+        if (mode === 'auto') {
+          let loadedAutoFeed = false;
+          try {
+            const res = await fetch(`./hkpl-latest.json?t=${Date.now()}`, { cache: 'no-store' });
+            if (res.ok) {
+              const data = await res.json();
+              applyJsonFeedData(data);
+              appState.autoFeedActive = true;
+              loadedAutoFeed = true;
+              if (isManual) showToast('已從 ./hkpl-latest.json 自動同步最新賽事資料', 'success');
+            }
+          } catch {
+            // Silently fall back to built-in snapshot when ./hkpl-latest.json is not yet deployed
+          }
+          if (!loadedAutoFeed) {
+            appState.matches = [...BUILTIN_MATCHES];
+            appState.standings = [...BUILTIN_STANDINGS];
+            appState.topScorers = [...BUILTIN_TOP_SCORERS];
+            appState.hk1dMatches = [...BUILTIN_HK1D_MATCHES];
+            appState.hk1dStandings = [...BUILTIN_HK1D_STANDINGS];
+            appState.hk1dTopScorers = [...BUILTIN_HK1D_TOP_SCORERS];
+            appState.hkTeamMatches = [...BUILTIN_HKTEAM_MATCHES];
+            appState.cupBrackets = JSON.parse(JSON.stringify(BUILTIN_CUP_BRACKETS));
+            appState.overseasPlayers = [...BUILTIN_OVERSEAS_PLAYERS];
+            appState.overseasMatches = [...BUILTIN_OVERSEAS_MATCHES];
+            if (isManual) showToast('未偵測到 ./hkpl-latest.json，已刷新內置 2026/27 最新快照', 'info');
+          }
+        } else if (mode === 'json' && appState.settings.jsonUrl) {
           const res = await fetch(appState.settings.jsonUrl, { cache: 'no-store' });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
-          if (Array.isArray(data.matches) && data.matches.length) appState.matches = data.matches;
-          if (Array.isArray(data.standings) && data.standings.length) appState.standings = data.standings;
-          if (Array.isArray(data.topScorers) && data.topScorers.length) appState.topScorers = data.topScorers;
-          if (Array.isArray(data.hk1dMatches) && data.hk1dMatches.length) appState.hk1dMatches = data.hk1dMatches;
-          if (Array.isArray(data.hk1dStandings) && data.hk1dStandings.length) appState.hk1dStandings = data.hk1dStandings;
-          if (Array.isArray(data.hk1dTopScorers) && data.hk1dTopScorers.length) appState.hk1dTopScorers = data.hk1dTopScorers;
-          if (Array.isArray(data.overseasPlayers) && data.overseasPlayers.length) appState.overseasPlayers = data.overseasPlayers;
-          if (Array.isArray(data.overseasMatches) && data.overseasMatches.length) appState.overseasMatches = data.overseasMatches;
-          if (data.logos && typeof data.logos === 'object') {
-            Object.assign(logoStore.api, data.logos);
-          }
+          applyJsonFeedData(data);
           if (isManual) showToast('已從自訂 JSON Feed 成功同步最新賽事資料', 'success');
         } else if (mode === 'apifootball' && appState.settings.rapidApiKey) {
           const headers = {
@@ -2852,11 +3210,14 @@
           appState.hk1dMatches = [...BUILTIN_HK1D_MATCHES];
           appState.hk1dStandings = [...BUILTIN_HK1D_STANDINGS];
           appState.hk1dTopScorers = [...BUILTIN_HK1D_TOP_SCORERS];
+          appState.hkTeamMatches = [...BUILTIN_HKTEAM_MATCHES];
+          appState.cupBrackets = JSON.parse(JSON.stringify(BUILTIN_CUP_BRACKETS));
           appState.overseasPlayers = [...BUILTIN_OVERSEAS_PLAYERS];
           appState.overseasMatches = [...BUILTIN_OVERSEAS_MATCHES];
-          if (isManual) showToast('已刷新 2026/27 港超聯、香港甲組及外流港將最新資料', 'success');
+          if (isManual) showToast('已刷新 2026/27 港超聯、香港甲組、港隊及外流港將最新資料', 'success');
         }
 
+        updateSourceModeBadge();
         appState.lastUpdated = new Date();
         appState.nextSyncAt = Date.now() + appState.settings.intervalMs;
         renderAllViews();
@@ -2917,7 +3278,106 @@
     // =========================================================================
     // 10. INITIALIZATION
     // =========================================================================
+    // 9B. PWA MANIFEST & FULLSCREEN HOME SCREEN ICON GENERATOR
+    // =========================================================================
+    function initPwaManifestAndIcons() {
+      try {
+        // Generate crisp 512x512 app icon via Canvas for iOS apple-touch-icon & Android manifest
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          const bg = ctx.createLinearGradient(0, 0, 512, 512);
+          bg.addColorStop(0, '#060B16');
+          bg.addColorStop(1, '#15223C');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, 512, 512);
+
+          const ring = ctx.createLinearGradient(0, 0, 512, 512);
+          ring.addColorStop(0, '#E11D48');
+          ring.addColorStop(0.55, '#0EA5E9');
+          ring.addColorStop(1, '#F59E0B');
+          ctx.strokeStyle = ring;
+          ctx.lineWidth = 22;
+          ctx.strokeRect(24, 24, 464, 464);
+
+          ctx.beginPath();
+          ctx.arc(256, 210, 108, 0, Math.PI * 2);
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 14;
+          ctx.stroke();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '900 88px Inter, Noto Sans TC, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('HKPL', 256, 415);
+
+          canvas.toBlob((blob) => {
+            if (!blob) return;
+            const iconUrl = URL.createObjectURL(blob);
+            const appleLink = document.getElementById('apple-touch-icon-link');
+            if (appleLink) appleLink.href = iconUrl;
+
+            const manifestObj = {
+              name: '港超聯賽程中心 | HKPL Match Center',
+              short_name: '港超賽程',
+              description: '香港超級聯賽、香港甲組、香港代表隊及外流港將賽程、賽果與積分整合',
+              start_url: './',
+              display: 'standalone',
+              background_color: '#060B16',
+              theme_color: '#060B16',
+              orientation: 'portrait-primary',
+              icons: [
+                { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+              ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            const manifestLink = document.getElementById('pwa-manifest-link');
+            if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+          }, 'image/png');
+        }
+
+        // Capture Android / Chrome native install prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          appState.deferredPwaPrompt = e;
+        });
+
+        // Hide install button if already running in standalone fullscreen mode
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isStandalone) {
+          const btn = document.getElementById('btn-pwa-install');
+          if (btn) btn.classList.add('hidden');
+        }
+      } catch (err) {
+        console.warn('PWA 初始化略過:', err);
+      }
+    }
+
+    async function handlePwaInstallClick() {
+      if (appState.deferredPwaPrompt) {
+        appState.deferredPwaPrompt.prompt();
+        const choice = await appState.deferredPwaPrompt.userChoice;
+        if (choice?.outcome === 'accepted') {
+          showToast('已加入主畫面！下次可直接全螢幕開啟', 'success');
+        }
+        appState.deferredPwaPrompt = null;
+        return;
+      }
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      if (isIOS) {
+        showToast('iOS 步驟：請點 Safari 底部分享按鈕「⬆︎」→ 選擇「加入主畫面」即可全螢幕開啟', 'info');
+      } else {
+        showToast('請點瀏覽器右上角選單「⋮」→ 選擇「加至主畫面 / 安裝應用程式」', 'info');
+      }
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      initPwaManifestAndIcons();
       loadSettings();
       loadLogoStores();
       populateTeamFilterDropdown();
@@ -2926,6 +3386,7 @@
       renderAllViews();
       restartAutoSyncScheduler();
       startUiTicker();
+      performSync(false);
       fetchOfficialClubLogos(false);
       fetchHk1dClubLogos();
       fetchOverseasClubLogos();
