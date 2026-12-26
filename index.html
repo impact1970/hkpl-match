@@ -176,6 +176,9 @@
         <button id="tab-venues" type="button" onclick="switchMainTab('venues')" class="tab-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-all">
           球場指南
         </button>
+        <button id="tab-legal" type="button" onclick="switchMainTab('legal')" class="tab-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-all">
+          私隱及版權
+        </button>
       </nav>
 
       <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
@@ -369,13 +372,139 @@
       </div>
       <div id="venues-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
+
+    <!-- ==================== PANEL: PRIVACY & COPYRIGHT ==================== -->
+    <section id="panel-legal" class="hidden space-y-5">
+      <!-- Top Intro Banner -->
+      <div class="rounded-3xl border border-slate-800/90 glass-card p-6 shadow-xl">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-hkpl-blue/15 border border-hkpl-blue/35 px-3 py-1 text-[11px] font-extrabold text-sky-300">
+              私隱保護與知識產權聲明
+            </span>
+            <h2 class="mt-2 text-lg sm:text-xl font-black text-white">私隱政策、版權聲明及免責條款</h2>
+            <p class="mt-1 text-xs sm:text-sm text-slate-400">
+              本頁說明「港超聯賽程中心 | HKPL Match Center」如何處理瀏覽器資料、外部連線以及球會隊徽與賽事資訊之版權歸屬。
+            </p>
+          </div>
+          <div class="shrink-0 rounded-2xl border border-slate-800 bg-stadium-950/80 px-4 py-2.5 text-xs text-slate-400">
+            <div>生效及修訂日期</div>
+            <div class="mt-0.5 font-mono font-bold text-slate-200">2026-12-26</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Column Main Cards -->
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <!-- Privacy Policy Card -->
+        <article class="rounded-3xl border border-slate-800/90 glass-card p-6 space-y-4 shadow-xl">
+          <div class="flex items-center gap-3 border-b border-slate-800 pb-3.5">
+            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-black text-white">私隱政策（Privacy Policy）</h3>
+              <p class="text-[11px] text-slate-400">純前端架構 · 零個人資料追蹤</p>
+            </div>
+          </div>
+
+          <div class="space-y-3.5 text-xs sm:text-sm leading-relaxed text-slate-300">
+            <div class="rounded-2xl border border-slate-800/80 bg-stadium-950/60 p-4">
+              <h4 class="font-bold text-white mb-1">1. 不收集個人識別資料</h4>
+              <p class="text-xs text-slate-400">
+                本網站為純前端單頁應用程式，不設後端資料庫、無需註冊登入，亦不會收集你的姓名、電郵、IP 位址或使用行為分析（無廣告追蹤 Cookie）。
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800/80 bg-stadium-950/60 p-4">
+              <h4 class="font-bold text-white mb-1">2. 瀏覽器本機儲存（localStorage）</h4>
+              <p class="text-xs text-slate-400">
+                本網站僅在你的裝置瀏覽器內儲存偏好設定，包括：自動更新間隔、本地國家時區顯示、隊徽圖片網址快取、自訂 JSON Feed 網址，以及你主動輸入的 API-Football 金鑰。相關資料只存在於你自己的裝置上，絕不傳送予本網站開發者。
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800/80 bg-stadium-950/60 p-4">
+              <h4 class="font-bold text-white mb-1">3. 第三方服務連線</h4>
+              <ul class="mt-1 space-y-1.5 text-xs text-slate-400 list-disc pl-4">
+                <li><strong class="text-slate-200">Wikipedia / Wikimedia API：</strong>自動載入球會官方隊徽圖片。</li>
+                <li><strong class="text-slate-200">Google Calendar / Google Maps：</strong>僅在你主動點擊「加入 Google 日曆」或「Google Maps 導航」時開啟新分頁前往該服務。</li>
+                <li><strong class="text-slate-200">自訂 JSON / API-Football：</strong>僅在「設定」中主動啟用對應模式時，由你的瀏覽器直接連線至指定端點。</li>
+                <li><strong class="text-slate-200">CDN 資源：</strong>載入 Tailwind CSS 及 Google Fonts 以呈現介面樣式與字體。</li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4">
+              <div>
+                <div class="text-xs font-bold text-rose-200">管理你的本機資料</div>
+                <p class="text-[11px] text-rose-300/80">你可隨時一鍵清除本網站儲存於瀏覽器的所有設定、API 金鑰與隊徽快取。</p>
+              </div>
+              <button id="btn-clear-local-data" type="button" onclick="handleClearLocalDataClick()" class="rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-rose-500 transition-all active:scale-95 shrink-0">
+                清除本機快取與設定
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Copyright & Disclaimer Card -->
+        <article class="rounded-3xl border border-slate-800/90 glass-card p-6 space-y-4 shadow-xl">
+          <div class="flex items-center gap-3 border-b border-slate-800 pb-3.5">
+            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-hkpl-gold/15 border border-hkpl-gold/30 text-hkpl-gold">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-black text-white">版權聲明及免責條款（Copyright & Disclaimer）</h3>
+              <p class="text-[11px] text-slate-400">非官方球迷資訊整合平台</p>
+            </div>
+          </div>
+
+          <div class="space-y-3.5 text-xs sm:text-sm leading-relaxed text-slate-300">
+            <div class="rounded-2xl border border-slate-800/80 bg-stadium-950/60 p-4">
+              <h4 class="font-bold text-white mb-1">1. 非官方性質聲明</h4>
+              <p class="text-xs text-slate-400">
+                「港超聯賽程中心 | HKPL Match Center」為本地足球愛好者建立的非牟利資訊整合工具，與中國香港足球總會（HKFA）、香港超級聯賽（HKPL）、各港超聯球會、中超／中甲聯賽及任何球會均無官方從屬、贊助或授權關係。
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800/80 bg-stadium-950/60 p-4">
+              <h4 class="font-bold text-white mb-1">2. 球會隊徽、商標與名稱版權</h4>
+              <p class="text-xs text-slate-400">
+                本網站顯示的所有球會名稱、官方隊徽（Logo）、聯賽名稱及相關標識，其版權及商標權均完全歸屬於各所屬球會、足球總會及合法權利人所有。隊徽圖片透過公開維基百科介面（Wikimedia）或第三方 API 即時引用，僅作賽事辨識及非商業資訊參考用途。
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800/80 bg-stadium-950/60 p-4">
+              <h4 class="font-bold text-white mb-1">3. 賽事資訊準確性免責</h4>
+              <p class="text-xs text-slate-400">
+                網站內之賽程日期、開賽時間、球場地點、比分、積分榜、神射手榜及外流港將數據均力求準確，惟天氣改期、足總臨時調動或第三方 API 延遲均可能引致差異。一切正式賽程及賽果均以中國香港足球總會（HKFA）及相關賽事主辦機構之官方公佈為準。
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800/80 bg-stadium-950/60 p-4">
+              <h4 class="font-bold text-white mb-1">4. 版權權利人聯絡與移除請求</h4>
+              <p class="text-xs text-slate-400">
+                如任何球會、攝影師或版權持有人認為本網站所引用之隊徽或內容侵犯閣下權益，歡迎透過本專案之 GitHub 儲存庫提交 Issue 通知，我們將於核實後盡快作出移除或更正處理。
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="mt-12 border-t border-slate-800/70 bg-stadium-950/80 py-6">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
-      <p>© 2026 港超聯賽程中心 HKPL Match Center · 專為香港本地足球球迷打造</p>
-      <p>支援 Google Calendar 一鍵匯入、自動定時更新與雙時區並排顯示</p>
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <p>© 2026 港超聯賽程中心 HKPL Match Center · 專為香港本地足球球迷打造（非官方資訊平台）</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <span>支援 Google Calendar 一鍵匯入與自動同步</span>
+        <button type="button" onclick="openLegalPage()" class="font-bold text-sky-400 hover:text-sky-300 hover:underline transition-colors">
+          私隱政策及版權聲明
+        </button>
+      </div>
     </div>
   </footer>
 
@@ -1044,17 +1173,17 @@
     ];
 
     const BUILTIN_OVERSEAS_PLAYERS = [
-      { id: 'shinichi', name: '陳晉一', enName: 'Shinichi Chan',  club: '上海申花',   league: '中超', pos: '左閘',   number: 27, apps: 26, goals: 3, assists: 5 },
-      { id: 'mattorr',  name: '安永佳', enName: 'Matt Orr',       club: '上海海港',   league: '中超', pos: '中鋒',   number: 19, apps: 24, goals: 6, assists: 2 },
-      { id: 'yuetze',   name: '茹子楠', enName: 'Yue Tze Nam',    club: '北京國安',   league: '中超', pos: '右閘',   number: 29, apps: 25, goals: 1, assists: 4 },
-      { id: 'sunming',  name: '孫銘謙', enName: 'Sun Ming Him',   club: '天津津門虎', league: '中超', pos: '翼鋒',   number: 16, apps: 22, goals: 4, assists: 3 },
-      { id: 'ngyuhei',  name: '吳宇曦', enName: 'Ng Yu Hei',      club: '重慶銅梁龍', league: '中超', pos: '翼鋒',   number: 17, apps: 19, goals: 2, assists: 3 },
-      { id: 'gerbig',   name: '周緣德', enName: 'Oliver Gerbig',  club: '河南隊',     league: '中超', pos: '中堅',   number: 3,  apps: 24, goals: 1, assists: 1 },
-      { id: 'tsuiwk',   name: '徐宏傑', enName: 'Tsui Wang Kit',  club: '雲南玉昆',   league: '中超', pos: '後衛',   number: 22, apps: 23, goals: 1, assists: 2 },
-      { id: 'leungnh',  name: '梁諾恆', enName: 'Leung Nok Hang', club: '深圳青年人', league: '中甲', pos: '中堅',   number: 5,  apps: 25, goals: 2, assists: 0 },
-      { id: 'vasnunez', name: '勞烈斯', enName: 'Vas Nuñez',      club: '延邊龍鼎',   league: '中甲', pos: '中堅',   number: 4,  apps: 23, goals: 1, assists: 1 },
+      { id: 'shinichi', name: '陳晉一', enName: 'Shinichi Chan',  club: '上海申花',   league: '中超', pos: '左閘',     number: 27, apps: 26, goals: 3, assists: 5 },
+      { id: 'mattorr',  name: '安永佳', enName: 'Matt Orr',       club: '上海海港',   league: '中超', pos: '中鋒',     number: 19, apps: 24, goals: 6, assists: 2 },
+      { id: 'yuetze',   name: '茹子楠', enName: 'Yue Tze Nam',    club: '北京國安',   league: '中超', pos: '右閘',     number: 29, apps: 25, goals: 1, assists: 4 },
+      { id: 'sunming',  name: '孫銘謙', enName: 'Sun Ming Him',   club: '天津津門虎', league: '中超', pos: '翼鋒',     number: 16, apps: 22, goals: 4, assists: 3 },
+      { id: 'ngyuhei',  name: '吳宇曦', enName: 'Ng Yu Hei',      club: '重慶銅梁龍', league: '中超', pos: '翼鋒',     number: 17, apps: 19, goals: 2, assists: 3 },
+      { id: 'gerbig',   name: '周緣德', enName: 'Oliver Gerbig',  club: '河南隊',     league: '中超', pos: '中堅',     number: 3,  apps: 24, goals: 1, assists: 1 },
+      { id: 'tsuiwk',   name: '徐宏傑', enName: 'Tsui Wang Kit',  club: '雲南玉昆',   league: '中超', pos: '後衛',     number: 22, apps: 23, goals: 1, assists: 2 },
+      { id: 'leungnh',  name: '梁諾恆', enName: 'Leung Nok Hang', club: '深圳青年人', league: '中甲', pos: '中堅',     number: 5,  apps: 25, goals: 2, assists: 0 },
+      { id: 'vasnunez', name: '勞烈斯', enName: 'Vas Nuñez',      club: '延邊龍鼎',   league: '中甲', pos: '中堅',     number: 4,  apps: 23, goals: 1, assists: 1 },
       { id: 'maheiwai', name: '馬希偉', enName: 'Ma Hei Wai',     club: '陝西聯合',   league: '中甲', pos: '進攻中場', number: 14, apps: 21, goals: 3, assists: 4 },
-      { id: 'yuwailim', name: '余煒廉', enName: 'Yu Wai Lim',     club: '長春亞泰',   league: '中甲', pos: '中堅',   number: 24, apps: 20, goals: 0, assists: 1 }
+      { id: 'yuwailim', name: '余煒廉', enName: 'Yu Wai Lim',     club: '長春亞泰',   league: '中甲', pos: '中堅',     number: 24, apps: 20, goals: 0, assists: 1 }
     ];
 
     const BUILTIN_OVERSEAS_MATCHES = [
@@ -1292,6 +1421,8 @@
       nextSyncAt: Date.now() + 300000,
       syncTimerId: null,
       countdownTimerId: null,
+      clearConfirmPending: false,
+      clearConfirmTimerId: null,
       settings: {
         mode: 'builtin',        // 'builtin' | 'json' | 'apifootball'
         intervalMs: 300000,     // 5 mins default
@@ -2318,12 +2449,12 @@
     }
 
     // =========================================================================
-    // 7. NAVIGATION, FILTERS & SETTINGS MODAL
+    // 7. NAVIGATION, FILTERS, LEGAL ACTIONS & SETTINGS MODAL
     // =========================================================================
     function switchMainTab(tabName) {
       appState.activeTab = tabName;
 
-      const tabs = ['fixtures', 'results', 'standings', 'scorers', 'overseas', 'venues'];
+      const tabs = ['fixtures', 'results', 'standings', 'scorers', 'overseas', 'venues', 'legal'];
       tabs.forEach((t) => {
         const btn = document.getElementById(`tab-${t}`);
         if (!btn) return;
@@ -2339,6 +2470,7 @@
       document.getElementById('panel-scorers').classList.toggle('hidden', tabName !== 'scorers');
       document.getElementById('panel-overseas').classList.toggle('hidden', tabName !== 'overseas');
       document.getElementById('panel-venues').classList.toggle('hidden', tabName !== 'venues');
+      document.getElementById('panel-legal').classList.toggle('hidden', tabName !== 'legal');
 
       if (tabName === 'fixtures' || tabName === 'results') {
         renderMatches();
@@ -2346,6 +2478,52 @@
         renderOverseas();
         fetchOverseasClubLogos();
       }
+    }
+
+    function openLegalPage() {
+      switchMainTab('legal');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleClearLocalDataClick() {
+      const btn = document.getElementById('btn-clear-local-data');
+      if (!appState.clearConfirmPending) {
+        appState.clearConfirmPending = true;
+        if (btn) btn.textContent = '再按一次確認清除';
+        showToast('請在 5 秒內再按一次按鈕以確認清除所有本機資料', 'warn');
+        if (appState.clearConfirmTimerId) clearTimeout(appState.clearConfirmTimerId);
+        appState.clearConfirmTimerId = setTimeout(() => {
+          appState.clearConfirmPending = false;
+          if (btn) btn.textContent = '清除本機快取與設定';
+        }, 5000);
+        return;
+      }
+
+      if (appState.clearConfirmTimerId) clearTimeout(appState.clearConfirmTimerId);
+      appState.clearConfirmPending = false;
+      if (btn) btn.textContent = '清除本機快取與設定';
+
+      try {
+        localStorage.removeItem(LOGO_CACHE_KEY);
+        localStorage.removeItem(CUSTOM_LOGO_KEY);
+        localStorage.removeItem(SETTINGS_KEY);
+      } catch {}
+
+      logoStore.wiki = {};
+      logoStore.custom = {};
+      logoStore.api = {};
+      logoStore.failedUrls.clear();
+      appState.settings = {
+        mode: 'builtin',
+        intervalMs: 300000,
+        jsonUrl: '',
+        rapidApiKey: '',
+        previewTz: 'auto'
+      };
+      updateSourceModeBadge();
+      restartAutoSyncScheduler();
+      renderAllViews();
+      showToast('已清除所有瀏覽器本機設定、API 金鑰與隊徽快取', 'success');
     }
 
     function handleFilterChange() {
