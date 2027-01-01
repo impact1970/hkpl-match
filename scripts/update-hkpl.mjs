@@ -61,16 +61,24 @@ async function main() {
     const page = await context.newPage();
 
     await page.goto(HKFA_FIXTURES_URL, { waitUntil: 'networkidle', timeout: 60000 });
-    await page.waitForTimeout(3000);
+    await page.waitForTimeout(4000);
 
-    const scrapedRows = await page.evaluate(() => {
+    // 嘗試展開或等待動態渲染的賽程列表
+    await page.evaluate(() => {
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+    await page.waitForTimeout(1500);
+
+    const scrapedPayload = await page.evaluate(() => {
       const items = [];
       const rowSelectors = [
         'table tbody tr',
         '.fixture-item',
         '.match-item',
+        '.fixtures-list .item',
         '[class*="fixture"]',
-        '[class*="match-row"]'
+        '[class*="match-row"]',
+        '[class*="MatchCard"]'
       ];
 
       let nodes = [];
@@ -84,19 +92,37 @@ async function main() {
 
       nodes.forEach((el) => {
         const text = (el.innerText || '').replace(/\s+/g, ' ').trim();
-        if (text && text.length > 10 && text.length < 300) {
+        if (text && text.length > 10 && text.length < 400) {
           items.push(text);
         }
       });
 
-      return items;
+      // 若表格/卡片結構不足，退回擷取包含日期與對賽字眼的文字行
+      if (items.length < 3) {
+        const bodyLines = (document.body.innerText || '')
+          .split('\n')
+          .map((l) => l.replace(/\s+/g, ' ').trim())
+          .filter((l) => l.length > 10 && l.length < 260);
+        bodyLines.forEach((line) => {
+          if (/\d{4}[-/]\d{1,2}[-/]\d{1,2}/.test(line) && /(vs|VS|v\.s\.|\d+\s*[-:]\s*\d+)/.test(line)) {
+            items.push(line);
+          }
+        });
+      }
+
+      return {
+        title: document.title,
+        rows: Array.from(new Set(items))
+      };
     });
+
+    console.log(`頁面標題: ${scrapedPayload.title}，擷取到 ${scrapedPayload.rows.length} 條潛在賽事紀錄`);
 
     const parsedHkpl = [];
     const parsedHk1d = [];
     const nowIso = new Date().toISOString();
 
-    scrapedRows.forEach((rowText, idx) => {
+    scrapedPayload.rows.forEach((rowText, idx) => {
       const dateMatch = rowText.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
       const timeMatch = rowText.match(/(\d{1,2}:\d{2})/);
       const scoreMatch = rowText.match(/(\d+)\s*[-:]\s*(\d+)/);
@@ -110,9 +136,11 @@ async function main() {
       const kickoffISO = `${yyyy}-${mm}-${dd}T${hm}:00+08:00`;
 
       const comp = detectCompetition(rowText);
-      const isFinished = Boolean(scoreMatch) && !rowText.includes('未開賽');
-      const homeScore = isFinished ? parseInt(scoreMatch[1], 10) : null;
-      const awayScore = isFinished ? parseInt(scoreMatch[2], 10) : null;
+      const kickoffMs = new Date(kickoffISO).getTime();
+      const isPast = Number.isFinite(kickoffMs) && kickoffMs < Date.now() - 2 * 60 * 60 * 1000;
+      const isFinished = (Boolean(scoreMatch) && !rowText.includes('未開賽')) || isPast;
+      const homeScore = isFinished && scoreMatch ? parseInt(scoreMatch[1], 10) : null;
+      const awayScore = isFinished && scoreMatch ? parseInt(scoreMatch[2], 10) : null;
 
       const parts = rowText.split(/\s+(?:vs|VS|v\.s\.|\d+\s*[-:]\s*\d+)\s+/);
       if (parts.length < 2) return;
@@ -141,6 +169,15 @@ async function main() {
       }
     });
 
+    // 若成功抓到較多新賽事則覆蓋；否則保留現有資料並更新時間戳，避免誤清空
+    const nextMatches = parsedHkpl.length >= 5 ? parsedHkpl : existingData.matches;
+    const nextHk1dMatches =
+      parsedHk1d.length >= 3
+        ? parsedHk1d
+        : existingData.hk1dMatches && existingData.hk1dMatches.length
+          ? existingData.hk1dMatches
+          : [];
+
     const nextData = {
       ...existingData,
       updatedAt: nowIso,
@@ -148,6 +185,18 @@ async function main() {
       matches: parsedHkpl.length >= 3 ? parsedHkpl : existingData.matches,
       hk1dMatches: parsedHk1d.length >= 3 ? parsedHk1d : existingData.hk1dMatches
     };
+
+    // 確保已過開賽時間的賽事不會停留在 upcoming，並合併既有未開賽賽程作後備
+    const mergedMap = new Map();
+    (existingData.matches || []).forEach((m) => mergedMap.set(m.id, m));
+    (nextData.matches || []).forEach((m) => mergedMap.set(m.id, m));
+    nextData.matches = Array.from(mergedMap.values()).map((m) => {
+      const t = new Date(m.kickoffISO).getTime();
+      if (m.status === 'upcoming' && Number.isFinite(t) && t < Date.now() - 2 * 60 * 60 * 1000) {
+        return { ...m, status: 'finished', homeScore: m.homeScore ?? 0, awayScore: m.awayScore ?? 0 };
+      }
+      return m;
+    });
 
     fs.writeFileSync(OUTPUT_FILE, JSON.stringify(nextData, null, 2), 'utf-8');
     console.log(
