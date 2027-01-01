@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T23:08:24.573Z",
+  "updatedAt": "2027-01-01T23:22:00.000Z",
   "matches": [
     {
       "id": "hkpl-2627-101",
@@ -9,16 +9,59 @@
       "away": "東方",
       "kickoffISO": "2027-01-01T15:00:00+08:00",
       "venue": "北區運動場",
-      "status": "upcoming",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0,
       "featured": true,
       "broadcast": [
         "港台電視 32",
         "東網直播"
       ],
       "ticketInfo": "正價 $80 / 特惠 $40",
-      "previewNote": "元旦焦點大戰！高力北區主場迎戰東方，爭奪聯賽前二位置。"
+      "attendance": "以足總公佈為準",
+      "events": [
+        {
+          "min": "下半場",
+          "player": "格蘭特 (十二碼)",
+          "team": "home"
+        }
+      ],
+      "previewNote": "元旦焦點大戰已完場！高力北區主場 1:0 力克東方。"
+    },
+    {
+      "id": "hkpl-2627-101b",
+      "competition": "港超聯",
+      "round": "第 11 輪",
+      "home": "東區",
+      "away": "理文",
+      "kickoffISO": "2027-01-02T15:00:00+08:00",
+      "venue": "小西灣運動場",
+      "status": "upcoming",
+      "homeScore": null,
+      "awayScore": null,
+      "broadcast": [
+        "港台電視 32",
+        "東網直播"
+      ],
+      "ticketInfo": "正價 $80 / 特惠 $40",
+      "previewNote": "星期六港超賽事：東區主場迎戰理文。"
+    },
+    {
+      "id": "hkpl-2627-101c",
+      "competition": "港超聯",
+      "round": "第 11 輪",
+      "home": "和富九龍城",
+      "away": "至尊沙田",
+      "kickoffISO": "2027-01-02T18:00:00+08:00",
+      "venue": "深水埗運動場",
+      "status": "upcoming",
+      "homeScore": null,
+      "awayScore": null,
+      "broadcast": [
+        "東網直播"
+      ],
+      "ticketInfo": "正價 $80 / 特惠 $40",
+      "previewNote": "星期六晚場：和富九龍城主場對至尊沙田。"
     },
     {
       "id": "hkpl-2627-102",
@@ -164,6 +207,25 @@
   "standings": [
     {
       "rank": 1,
+      "team": "高力北區",
+      "played": 11,
+      "won": 8,
+      "drawn": 2,
+      "lost": 1,
+      "gf": 25,
+      "ga": 9,
+      "gd": 16,
+      "pts": 26,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "rank": 2,
       "team": "理文",
       "played": 10,
       "won": 8,
@@ -182,7 +244,7 @@
       ]
     },
     {
-      "rank": 2,
+      "rank": 3,
       "team": "傑志",
       "played": 9,
       "won": 7,
@@ -198,25 +260,6 @@
         "W",
         "D",
         "W"
-      ]
-    },
-    {
-      "rank": 3,
-      "team": "高力北區",
-      "played": 10,
-      "won": 7,
-      "drawn": 2,
-      "lost": 1,
-      "gf": 24,
-      "ga": 9,
-      "gd": 15,
-      "pts": 23,
-      "form": [
-        "W",
-        "W",
-        "L",
-        "W",
-        "D"
       ]
     },
     {
@@ -241,20 +284,20 @@
     {
       "rank": 5,
       "team": "東方",
-      "played": 10,
+      "played": 11,
       "won": 3,
       "drawn": 2,
-      "lost": 5,
+      "lost": 6,
       "gf": 18,
-      "ga": 19,
-      "gd": -1,
+      "ga": 20,
+      "gd": -2,
       "pts": 11,
       "form": [
-        "D",
         "L",
         "W",
         "D",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
