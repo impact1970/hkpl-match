@@ -23,9 +23,9 @@ jobs:
 
       - name: Install Playwright & Chromium
         run: |
-          npm init -y
+          node -e 'const fs=require("fs"); fs.writeFileSync("package.json", JSON.stringify({name:"hkpl-updater",private:true,type:"module"},null,2));'
           npm install playwright
-          npx playwright install chromium
+          npx playwright install --with-deps chromium
 
       - name: Scrape latest fixtures from HKFA website
         run: node scripts/update-hkpl.mjs
